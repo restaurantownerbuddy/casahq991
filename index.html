@@ -665,6 +665,23 @@
       /* ============ SEARCH ============ */
       function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
       var STOP = { "what":1,"is":1,"the":1,"a":1,"an":1,"are":1,"do":1,"does":1,"how":1,"much":1,"can":1,"we":1,"i":1,"to":1,"of":1,"for":1,"on":1,"in":1,"it":1,"and":1,"or":1,"our":1,"us":1,"if":1,"guest":1,"asks":1,"ask":1,"tell":1,"me":1,"about":1 };
+      /* Price intent: "how much", "price", "cost", "what does it cost".
+         Checked on the raw normalized query, before stop-word filtering
+         throws "how"/"much" away — intent must beat topical overlap. */
+      function hasPriceIntent(q) {
+        if (q.indexOf("how much") !== -1 || q.indexOf("what does it cost") !== -1) return true;
+        var ws = q.split(" ");
+        return ws.indexOf("price") !== -1 || ws.indexOf("prices") !== -1 ||
+               ws.indexOf("cost") !== -1 || ws.indexOf("costs") !== -1;
+      }
+      /* An entry is price-bearing if its question or keywords name a
+         price/cost, or its answer states a $ amount. */
+      function isPriceEntry(hayQ, hayK, rawA) {
+        var qw = hayQ.split(" "), kw = hayK.split(" ");
+        if (qw.indexOf("price") !== -1 || qw.indexOf("cost") !== -1 ||
+            kw.indexOf("price") !== -1 || kw.indexOf("cost") !== -1) return true;
+        return /\$\s*\d/.test(rawA);
+      }
       function score(entry, query) {
         var q = norm(query);
         var words = q.split(" ").filter(function (w) { return w && !STOP[w]; });
@@ -680,6 +697,10 @@
           else if (hayK.indexOf(w) !== -1) s += 2;
           if (hayA.indexOf(w) !== -1) s += 1;
         });
+        /* A price question resolves to the topic's price entry when one
+           exists — the bonus is large enough that incidental keyword or
+           answer-body overlap in a sibling entry cannot outrank it. */
+        if (hasPriceIntent(q) && isPriceEntry(hayQ, hayK, entry.a)) s += 30;
         return s;
       }
       function sayBlock(entry) {
@@ -688,9 +709,9 @@
       }
       function askCasa(query) {
         var box = document.getElementById("askResult");
-        var scored = QA.map(function (e) { return { e: e, s: score(e, query) }; })
+        var scored = QA.map(function (e, i) { return { e: e, s: score(e, query), i: i }; })
           .filter(function (x) { return x.s >= 6; })
-          .sort(function (a, b) { return b.s - a.s; });
+          .sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); });
         if (!scored.length) {
           box.innerHTML =
             '<div class="nomatch"><h3>That one isn\'t in the book yet.</h3>' +
