@@ -85,6 +85,23 @@
       .rainbow span:nth-child(4) { color: #57a639; }
       .rainbow span:nth-child(5) { color: #3d7bd9; }
 
+      /* ---------- Refresh bar ---------- */
+      .refreshbar {
+        display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+        margin: 0 -16px; padding: 10px 16px;
+        background: var(--panel-2); border-bottom: 1px solid var(--line);
+      }
+      .refreshbtn {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: var(--gold-bright); color: #241a05; border: none; cursor: pointer;
+        border-radius: 999px; padding: 10px 20px; font-size: 1rem; font-weight: 700;
+        min-height: 2.75rem; box-shadow: var(--shadow);
+      }
+      .refreshbtn:active { transform: scale(.97); }
+      .refreshbtn svg { width: 18px; height: 18px; flex: none; }
+      .updated-stamp { font-size: .85rem; color: var(--ink-soft); }
+      .updated-stamp strong { color: var(--ink); }
+
       /* ---------- Sections ---------- */
       section { margin-top: 34px; }
       h2.sec {
@@ -298,6 +315,14 @@
         <p class="hq">Casa Management Team <span>HQ</span></p>
         <p class="tag"><span class="rainbow"><span>W</span><span>h</span><span>e</span><span>r</span><span>e</span></span> Atlanta Celebrates</p>
         <p class="sub">The managers' answer book · The Historic Midtown Corner</p>
+      </div>
+
+      <div class="refreshbar">
+        <button type="button" class="refreshbtn" id="refreshBtn" aria-label="Refresh — load the latest version of HQ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          Refresh
+        </button>
+        <span class="updated-stamp">Last updated: <strong>Wednesday, December 16, 2026 · 4:15 PM ET</strong></span>
       </div>
 
       <!-- ASK -->
@@ -901,6 +926,14 @@
         });
         render();
       })();
+    </script>
+    <script>
+      /* ============ REFRESH — force-load the newest HQ, past the phone's cache ============ */
+      document.getElementById("refreshBtn").addEventListener("click", function () {
+        var url = new URL(window.location.href);
+        url.searchParams.set("v", Date.now().toString());
+        window.location.replace(url.toString());
+      });
     </script>
   </body>
 </html>
