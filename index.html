@@ -174,6 +174,32 @@
       .gcard ul { margin: 4px 0; padding-left: 18px; }
       .gcard strong { color: var(--ink); }
 
+      /* ---------- Open Commitments ---------- */
+      .commit-rule {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+        padding: 16px; box-shadow: var(--shadow); margin-bottom: 6px;
+      }
+      .commit-rule h3 { margin: 0 0 6px; font-size: 1rem; }
+      .commit-rule p { margin: 0; font-size: .95rem; color: var(--ink-soft); line-height: 1.55; }
+      .commit-owner {
+        font-family: "Bebas Neue", sans-serif; font-size: 1.18rem; letter-spacing: .06em;
+        color: var(--green-2); margin: 22px 0 8px;
+      }
+      @media (prefers-color-scheme: dark) { .commit-owner { color: var(--gold-bright); } }
+      .commit-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); overflow: hidden; }
+      table.commit { width: 100%; border-collapse: collapse; font-size: .92rem; }
+      table.commit th {
+        text-align: left; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--gold); font-weight: 700; padding: 10px 14px 6px; border-bottom: 1px solid var(--line);
+      }
+      table.commit td { padding: 9px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); line-height: 1.4; }
+      table.commit tr:last-child td { border-bottom: none; }
+      table.commit td.item { color: var(--ink); font-weight: 600; }
+      @media (max-width: 560px) {
+        table.commit { font-size: .86rem; }
+        table.commit th, table.commit td { padding: 8px 10px; }
+      }
+
       /* ---------- Browse / accordion ---------- */
       .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
       .fchip {
@@ -389,7 +415,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
           Refresh
         </button>
-        <span class="updated-stamp">Last updated: <strong>Monday, December 28, 2026 · 11:25 AM ET</strong></span>
+        <span class="updated-stamp">Last updated: <strong>Monday, December 28, 2026 · 11:46 AM ET</strong></span>
       </div>
 
       <!-- ASK -->
@@ -474,6 +500,60 @@
             <p>Seats 160 · step-free access</p>
             <p>Reservations: casa-almenara.com/reservations</p>
           </div>
+        </div>
+      </section>
+
+      <!-- OPEN COMMITMENTS -->
+      <section aria-label="Open commitments">
+        <h2 class="sec">Open Commitments</h2>
+        <p class="sec-note">Every open assignment, who owns it, and where it stands.</p>
+
+        <div class="commit-rule">
+          <h3>How this page works</h3>
+          <p>Every assignment lives here with one owner and a date. Acknowledge a new item within 24 hours — a reply with your date. Written status every Monday by 9:00 AM: done, new date, or blocked and why. No status = the item shows OVERDUE. Gilbert reviews this page weekly.</p>
+        </div>
+
+        <h3 class="commit-owner">Tim Gates</h3>
+        <div class="commit-card">
+          <table class="commit">
+            <tr><th>Item</th><th>Open since</th><th>Status</th></tr>
+            <tr><td class="item">Menu overhaul</td><td>Early December (raised again Dec 23)</td><td>No response yet</td></tr>
+            <tr><td class="item">Employee manual — confirmation</td><td>&mdash;</td><td>Not confirmed</td></tr>
+            <tr><td class="item">Annual marketing plan</td><td>&mdash;</td><td>Nothing submitted</td></tr>
+            <tr><td class="item">NYE reservation book + delivery channels set</td><td>Dec 26</td><td>Confirmation owed</td></tr>
+            <tr><td class="item">&iquest;D&oacute;nde Est&aacute;s? deck — comments</td><td>Dec 26</td><td>No response yet</td></tr>
+            <tr><td class="item">DoorDash activation — Kerry Godbold contact for Tim</td><td>Dec 23</td><td>Awaiting reply</td></tr>
+            <tr><td class="item">Termination confirmations — Brandon Banks, Deno Johnson</td><td>&mdash;</td><td>Outstanding</td></tr>
+            <tr><td class="item">Dedicated door iPad</td><td>Dec 16</td><td>Unconfirmed</td></tr>
+            <tr><td class="item">Dec 23 meeting outcomes (loyalty, closing times) — confirm what was decided</td><td>Dec 23</td><td>Unrecorded</td></tr>
+          </table>
+        </div>
+
+        <h3 class="commit-owner">Bobby Williams</h3>
+        <div class="commit-card">
+          <table class="commit">
+            <tr><th>Item</th><th>Open since</th><th>Status</th></tr>
+            <tr><td class="item">Customer list he started — status update</td><td>&mdash;</td><td>No update given</td></tr>
+            <tr><td class="item">&iquest;D&oacute;nde Est&aacute;s? cocktail list</td><td>Dec 26</td><td>Owed</td></tr>
+            <tr><td class="item">NYE confirmation</td><td>Dec 26</td><td>Acknowledged (&ldquo;Got It!&rdquo;) — confirmation still owed</td></tr>
+          </table>
+        </div>
+
+        <h3 class="commit-owner">Chris Pitchford</h3>
+        <div class="commit-card">
+          <table class="commit">
+            <tr><th>Item</th><th>Open since</th><th>Status</th></tr>
+            <tr><td class="item">Latin-night DJ interviews</td><td>Dec 26</td><td>Owed</td></tr>
+            <tr><td class="item">Staff reels, 3 per week</td><td>&mdash;</td><td>Second reel owed</td></tr>
+          </table>
+        </div>
+
+        <h3 class="commit-owner">Mina Jallow</h3>
+        <div class="commit-card">
+          <table class="commit">
+            <tr><th>Item</th><th>Open since</th><th>Status</th></tr>
+            <tr><td class="item">&iquest;D&oacute;nde Est&aacute;s? bilingual signage + materials</td><td>Dec 26</td><td>Unacknowledged</td></tr>
+          </table>
         </div>
       </section>
 
